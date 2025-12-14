@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Amor Infinito 💞</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+    body{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,#ffb6d5,#ffd6ea,#ffeef7);
+      overflow:hidden;
+    }
+    .container{
+      background:rgba(255,255,255,.3);
+      backdrop-filter:blur(12px);
+      padding:50px;
+      border-radius:30px;
+      text-align:center;
+      box-shadow:0 20px 40px rgba(0,0,0,.25);
+      z-index:2;
+    }
+    h1{font-size:3rem;color:#ff3f8f;margin-bottom:20px}
+    p{font-size:1.3rem;color:#ff3f8f}
+    .gift-btn{
+      margin-top:30px;
+      padding:16px 34px;
+      font-size:1.2rem;
+      border:none;
+      border-radius:40px;
+      cursor:pointer;
+      background:linear-gradient(135deg,#ff5fa2,#ff8fc7);
+      color:#fff;
+    }
+    .assinatura{margin-top:25px;color:#ff5fa2}
+    .overlay{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.45);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:5;
+    }
+    .overlay.active{display:flex}
+    .letters{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+      gap:25px;
+      width:80%;
+      max-width:700px;
+    }
+    .letter{
+      background:rgba(255,255,255,.4);
+      border-radius:22px;
+      height:140px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:2.4rem;
+      cursor:pointer;
+    }
+    .letter.locked{opacity:.4;pointer-events:none}
+    .message{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index:6;
+    }
+    .message.active{display:flex}
+    .card{
+      background:#fff;
+      color:#ff5fa2;
+      padding:40px;
+      border-radius:30px;
+      max-width:520px;
+      text-align:center;
+      box-shadow:0 20px 40px rgba(0,0,0,.35);
+    }
+    .card button{
+      margin-top:25px;
+      padding:12px 26px;
+      border:none;
+      border-radius:25px;
+      background:#ff8fc7;
+      color:#fff;
+      cursor:pointer;
+    }
+  </style>
+</head>
+<body>
+  <audio id="giftMusic" src="https://cdn.pixabay.com/audio/2022/03/15/audio_7c6c1c3c42.mp3"></audio>
+  <div class="container">
+    <h1>Eu te amo 💖</h1>
+    <p>Amar você deixa tudo mais bonito.</p>
+    <button class="gift-btn" id="openGiftBtn">Abrir presente 🎁</button>
+    <div class="assinatura">Com amor infinito 💞</div>
+  </div>
+  <div class="overlay" id="overlay">
+    <div class="letters" id="letters"></div>
+  </div>
+  <div class="message" id="message">
+    <div class="card" id="card"></div>
+  </div>
+  <script>
+    const messages=[
+      'Tudo começou no dia <strong>1 de setembro</strong>, quando tudo entre nós começou de verdade. Sem perceber, meu coração já tinha escolhido você 💕',
+      'Lembra quando nos conhecemos? Foi totalmente aleatório kkkkk. Um jogo de <strong>Natural Disaster</strong>??? Quem diria que isso viraria destino, algo que nem o tempo consegue mudar 💖',
+      'Em pensar que aquele ser que eu chamava de <strong>entidade</strong> iria se tornar quem eu mais amo nesse mundo inteiro ❤️',
+      'Lembra dos meus surtos de ciúmes?? Hoje é engraçado lembrar, mas eu não vou mentir: eu fico com muito ciúmes sim 💘',
+      'Às vezes pareço ser grudento ou apegado demais, mas é porque eu não quero cometer o mesmo erro de dois meses atrás 💗',
+      'Eu ainda tenho meus ciúmes bobos, só tenho medo de você achar isso chato… MAS AI DE VOCÊ DAR BOLA PRA OUTRO 😤 kkkkk ❤️',
+      'Nossa skin de gato combinando, minhas demonstrações de afeto escondidas em certos lugares… espero que você encontre todas :>',
+      'As nossas trocas de recados ksksks, era cada coisa que a gente falava. Boas recordações que ficam no coração 💞',
+      '<strong>De tudo isso, eu só tenho a agradecer por você estar comigo. Te amo, minha entidade. Eu te amo infinito.</strong> 💞'
+    ];
+    let index=0;
+    const overlay=document.getElementById('overlay');
+    const letters=document.getElementById('letters');
+    const messageBox=document.getElementById('message');
+    const card=document.getElementById('card');
+    const music=document.getElementById('giftMusic');
+    document.getElementById('openGiftBtn').addEventListener('click',()=>{
+      letters.innerHTML='';
+      messages.forEach((_,i)=>{
+        const el=document.createElement('div');
+        el.className='letter'+(i===index?'':' locked');
+        el.textContent='💌';
+        el.addEventListener('click',()=>openMessage(i));
+        letters.appendChild(el);
+      });
+      overlay.classList.add('active');
+    });
+    function openMessage(i){
+      if(i!==index)return;
+      overlay.classList.remove('active');
+      card.innerHTML=`<p style="font-size:1.35rem;line-height:1.8">${messages[i]}</p><button id="close">Fechar carta 💕</button>`;
+      messageBox.classList.add('active');
+      music.currentTime=0;
+      music.play();
+      document.getElementById('close').onclick=()=>{
+        messageBox.classList.remove('active');
+        index++;
+      };
+    }
+  </script>
+</body>
+</html>
